@@ -1,72 +1,56 @@
 package ua.university;
 
-/**
- * BasicOperators class contains a set of static methods
- * for practicing Java operators, loops, arrays, and branching.
- */
+
 public class BasicOperators {
 
-    /**
-     * Returns the sum and average of three integers.
-     *
-     * @param a first integer
-     * @param b second integer
-     * @param c third integer
-     * @return double array where [0] is the sum and [1] is the average
-     */
-    public static double[] sumAndAverage(int a, int b, int c) {
-        return null;
+   public static double[] sumAndAverage(int a, int b, int c) {
+    double sum = (double) a + b + c;
+    double average = sum / 3;
+    return new double[]{sum, average};
+}
+
+   
+   public static int maxOfThree(int a, int b, int c) {
+    int max = a;
+
+    if (b > max) {
+        max = b;
     }
 
-    /**
-     * Returns the maximum of three integers.
-     *
-     * @param a first integer
-     * @param b second integer
-     * @param c third integer
-     * @return the largest of the three values
-     */
-    public static int maxOfThree(int a, int b, int c) {
-        return 0;
+    if (c > max) {
+        max = c;
     }
 
-    /**
-     * Returns the corresponding grade letter for a given numeric score.
-     * <p>
-     * The grading scale is as follows:
-     * <ul>
-     *     <li>90-100: 'A'</li>
-     *     <li>80-89:  'B'</li>
-     *     <li>70-79:  'C'</li>
-     *     <li>60-69:  'D'</li>
-     *     <li>50-59:  'E'</li>
-     *     <li>0-49:   'F'</li>
-     * </ul>
-     *
-     * @param score the numeric score, expected to be between 0 and 100 inclusive
-     * @return the grade letter corresponding to the given score
-     * @throws IllegalArgumentException if {@code score} is less than 0 or greater than 100
-     */
-    public static char gradeFromScore(int score) {
-        return '0';
+    return max;
+}
+    
+   public static char gradeFromScore(int score) {
+    if (score < 0 || score > 100) {
+        throw new IllegalArgumentException("Invalid score");
     }
 
-    /**
-     * Returns the English name of the day of the week for a number 1-7,
-     * where 1 is Monday and 7 is Sunday.
-     * <p>
-     * Returned values are exactly:
-     * {@code "Monday"}, {@code "Tuesday"}, {@code "Wednesday"},
-     * {@code "Thursday"}, {@code "Friday"}, {@code "Saturday"}, {@code "Sunday"}.
-     *
-     * @param day the day number, from 1 (Monday) to 7 (Sunday)
-     * @return the English name of the day
-     * @throws IllegalArgumentException if {@code day} is less than 1 or greater than 7
-     */
-    public static String dayOfWeek(int day) {
-        return null;
-    }
+    if (score >= 90) return 'A';
+    if (score >= 80) return 'B';
+    if (score >= 70) return 'C';
+    if (score >= 60) return 'D';
+    if (score >= 50) return 'E';
 
+    return 'F';
+}
+
+   public static String dayOfWeek(int day) {
+    switch (day) {
+        case 1: return "Monday";
+        case 2: return "Tuesday";
+        case 3: return "Wednesday";
+        case 4: return "Thursday";
+        case 5: return "Friday";
+        case 6: return "Saturday";
+        case 7: return "Sunday";
+        default:
+            throw new IllegalArgumentException("Invalid day");
+    }
+}
     /**
      * Returns an array counting down from n to 1.
      *
